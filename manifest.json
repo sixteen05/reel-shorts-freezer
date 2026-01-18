@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "YouTube Shorts Blocker",
-  "version": "1.0.0",
-  "description": "Limits YouTube Shorts viewing to one video at a time by blocking navigation (scrolling, arrow keys, and buttons)",
+  "name": "Shorts & Reels Blocker",
+  "version": "1.1.0",
+  "description": "Limits YouTube Shorts and Instagram Reels viewing to one video at a time by blocking navigation (scrolling, arrow keys, and swipe)",
   "icons": {
     "16": "yt-logo-16.png",
     "48": "yt-logo-48.png",
@@ -10,13 +10,17 @@
   },
   "content_scripts": [
     {
-      "matches": ["*://www.youtube.com/*"],
+      "matches": [
+        "*://www.youtube.com/*",
+        "*://www.instagram.com/*"
+      ],
       "js": ["content.js"],
       "run_at": "document_start"
     }
   ],
   "permissions": [],
   "host_permissions": [
-    "*://www.youtube.com/*"
+    "*://www.youtube.com/*",
+    "*://www.instagram.com/*"
   ]
 }
